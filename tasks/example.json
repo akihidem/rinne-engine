@@ -1,0 +1,10 @@
+{
+  "_comment": "Standalone example args for invoking engine/rinne.workflow.js directly via the Workflow tool. Paths are absolute; adjust repoRoot to your checkout. The driver (driver/loop.sh) builds these automatically from state/queue.seed.json.",
+  "goal": "Implement is_prime(n) and nth_prime(k) in primes.py per SPEC.md, passing the frozen test_primes.py",
+  "targetDir": "/path/to/rinne/.scratch/primes",
+  "implFile": "primes.py",
+  "specPath": "/path/to/rinne/.scratch/primes/SPEC.md",
+  "l0cmd": "python3 test_primes.py",
+  "repoRoot": "/path/to/rinne",
+  "maxIter": 3
+}

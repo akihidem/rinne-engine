@@ -1,0 +1,19 @@
+{
+  "tasks": [
+    {
+      "id": "primes-001",
+      "status": "pending",
+      "args": { "goal": "Implement is_prime(n) and nth_prime(k) in primes.py per SPEC.md, passing the frozen test_primes.py", "targetDir": ".scratch/primes", "implFile": "primes.py", "specPath": ".scratch/primes/SPEC.md", "l0cmd": "python3 test_primes.py", "maxIter": 3 }
+    },
+    {
+      "id": "fizzbuzz-001",
+      "status": "pending",
+      "args": { "goal": "Implement fizzbuzz(n) in fizzbuzz.py per SPEC.md, passing the frozen test_fizzbuzz.py", "targetDir": ".scratch/fizzbuzz", "implFile": "fizzbuzz.py", "specPath": ".scratch/fizzbuzz/SPEC.md", "l0cmd": "python3 test_fizzbuzz.py", "maxIter": 3 }
+    },
+    {
+      "id": "roman-001",
+      "status": "pending",
+      "args": { "goal": "Implement to_roman(n) in roman.py per SPEC.md, passing the frozen test_roman.py", "targetDir": ".scratch/roman", "implFile": "roman.py", "specPath": ".scratch/roman/SPEC.md", "l0cmd": "python3 test_roman.py", "maxIter": 3 }
+    }
+  ]
+}

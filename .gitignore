@@ -1,0 +1,6 @@
+# build/test 生成物
+__pycache__/
+*.pyc
+.scratch/
+state/queue.json
+*.log

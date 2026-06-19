@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rinne（輪廻）— このセッションで作ったもの</title>
+<style>
+  :root{
+    --bg:#0f1220; --panel:#171b2e; --panel2:#1e2440; --ink:#e9ecf6; --muted:#9aa3c7;
+    --line:#2c3358; --indigo:#6f8cff; --indigo2:#9db4ff;
+    --teal:#27d3b6;          /* 「異種＝別の種類」を表す色 */
+    --green:#3ddc84; --amber:#ffc14d; --red:#ff6b7d; --violet:#c79bff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:linear-gradient(180deg,#0c0f1c,#0f1220 40%); color:var(--ink);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+    line-height:1.85; font-size:16.5px; letter-spacing:.01em;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:28px 20px 80px}
+  header.hero{
+    text-align:center; padding:46px 22px 38px; border:1px solid var(--line);
+    border-radius:24px; background:radial-gradient(120% 140% at 50% -10%,#243056,#141828 60%);
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+  }
+  .hero .logo{font-size:54px; line-height:1}
+  .hero h1{font-size:32px; margin:.4em 0 .1em}
+  .hero .jp{color:var(--indigo2); font-weight:700}
+  .hero p.lead{font-size:18px; color:var(--ink); max-width:760px; margin:.6em auto 0}
+  .hero p.sub{color:var(--muted); margin:.5em auto 0; max-width:720px; font-size:14.5px}
+  .pill{display:inline-block; font-size:12.5px; color:#0c0f1c; background:var(--teal);
+        border-radius:999px; padding:3px 12px; font-weight:800; margin-top:14px}
+
+  section{margin-top:44px}
+  h2{font-size:23px; border-left:5px solid var(--indigo); padding-left:12px; margin-bottom:6px}
+  h2 .em{font-size:24px; margin-right:6px}
+  .sectlead{color:var(--muted); margin-top:2px; margin-bottom:18px}
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px}
+  .grid{display:grid; gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr 1fr}
+  @media(max-width:720px){.g2,.g3{grid-template-columns:1fr}}
+
+  /* たとえ話 box */
+  .analogy{border:1px dashed var(--teal); background:rgba(39,211,182,.07); border-radius:14px;
+           padding:14px 16px; margin-top:12px}
+  .analogy b{color:var(--teal)}
+
+  /* 用語タグ */
+  .term{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em;
+        background:#0c1024; border:1px solid var(--line); color:var(--indigo2);
+        border-radius:7px; padding:1px 7px; white-space:nowrap}
+
+  /* 組み立てライン（CSS フロー：座標はブラウザ任せ＝崩れにくい） */
+  .pipe{display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin-top:8px}
+  .step{flex:1 1 150px; min-width:150px; background:var(--panel2); border:1px solid var(--line);
+        border-radius:14px; padding:13px 13px 14px; position:relative}
+  .step .n{position:absolute; top:-12px; left:12px; width:24px; height:24px; border-radius:50%;
+           background:var(--indigo); color:#0c0f1c; font-weight:800; font-size:13px;
+           display:grid; place-items:center}
+  .step h4{margin:8px 0 2px; font-size:15.5px}
+  .step .role{font-size:13px; color:var(--muted)}
+  .step.floor{border-color:var(--teal); box-shadow:0 0 0 1px rgba(39,211,182,.35) inset}
+  .arrow{align-self:center; color:var(--indigo2); font-size:22px; flex:0 0 auto}
+  @media(max-width:720px){.arrow{transform:rotate(90deg)}}
+
+  .out{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+  .out .o{flex:1 1 200px; border-radius:12px; padding:10px 14px; font-size:14px; border:1px solid var(--line)}
+  .o.ok{background:rgba(61,220,132,.12); border-color:var(--green)}
+  .o.redo{background:rgba(255,193,77,.12); border-color:var(--amber)}
+  .o.human{background:rgba(199,155,255,.14); border-color:var(--violet)}
+
+  .guard{display:flex; gap:12px; align-items:flex-start}
+  .guard .ic{font-size:24px; flex:0 0 auto}
+  .guard h4{margin:0 0 2px; font-size:16px}
+  .guard p{margin:0; font-size:14px; color:var(--muted)}
+  .guard .vs{display:inline-block; font-size:12px; color:var(--red); font-weight:700}
+
+  ul.clean{margin:.4em 0; padding-left:1.25em}
+  ul.clean li{margin:.3em 0}
+
+  /* タイムライン */
+  .tl{position:relative; margin-top:10px; padding-left:22px}
+  .tl::before{content:""; position:absolute; left:6px; top:4px; bottom:4px; width:2px; background:var(--line)}
+  .tl .ev{position:relative; margin:0 0 14px}
+  .tl .ev::before{content:""; position:absolute; left:-22px; top:7px; width:11px; height:11px;
+                  border-radius:50%; background:var(--indigo); border:2px solid var(--bg)}
+  .tl .ev b{color:var(--indigo2)}
+
+  table{width:100%; border-collapse:collapse; margin-top:8px; font-size:14.5px}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--indigo2); font-size:13px}
+  td:first-child{white-space:nowrap}
+
+  .status{display:flex; gap:12px; flex-wrap:wrap}
+  .status .s{flex:1 1 260px; border-radius:14px; padding:14px 16px; border:1px solid var(--line)}
+  .s.now{background:rgba(255,193,77,.10); border-color:var(--amber)}
+  .s.next{background:rgba(39,211,182,.10); border-color:var(--teal)}
+
+  .note{color:var(--muted); font-size:13px}
+  a.repo{color:var(--indigo2)}
+  footer{margin-top:50px; text-align:center; color:var(--muted); font-size:13px;
+         border-top:1px solid var(--line); padding-top:20px}
+  .legend{font-size:12.5px; color:var(--muted); margin-top:6px}
+  .swatch{display:inline-block; width:11px; height:11px; border-radius:3px; vertical-align:middle; margin:0 3px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="logo">♻️</div>
+    <h1><span class="jp">rinne（輪廻）</span></h1>
+    <p class="lead">複数の AI が協力してコードを書き、お互いを厳しく検査し、<br>
+      人間はほとんど立ち会わずに「ちゃんと動くソフトウェア」を完成させる仕組み。</p>
+    <p class="sub">「輪廻」＝生成→検査→やり直し、の<strong>環（わ）を回し続ける</strong>こと。失敗した試みが次の生成の糧になって"生まれ変わる"様子から名づけました。</p>
+    <span class="pill">このページ＝今回のセッションで作ったものの全体図</span>
+  </header>
+
+  <!-- 1 -->
+  <section>
+    <h2><span class="em">🧭</span>一言でいうと</h2>
+    <p class="sectlead">まず、たとえ話で全体像をつかんでください。専門用語はこの後すべて説明します。</p>
+    <div class="card">
+      <p>rinne は <b>「コードを作る工房（こうぼう）」</b>です。中ではこんな分業が起きています：</p>
+      <ul class="clean">
+        <li>🛠️ <b>AI 職人</b>が注文（やりたいこと）どおりにコードを書く</li>
+        <li>🤖 <b>自動の試験機</b>が「テストに通るか」を機械的に判定する（人間の気分や AI の言い分に左右されない）</li>
+        <li>👓 <b>3 人の検査チーム</b>がそれぞれ違う観点で調べ、多数決する</li>
+        <li>🧬 <b>"別の流派"の検査官</b>が、身内だけでは気づけない盲点を拾う</li>
+        <li>🔬 その検査官が騒ぎ過ぎたら、<b>事実確認係</b>が実際に動かして本当かどうか確かめる</li>
+        <li>🚪 最後に<b>厳格な門番</b>が「出荷・やり直し・人間を呼ぶ」のどれかを決める</li>
+        <li>📒 すべての判断は<b>台帳</b>に記録され、後から人間が監査できる</li>
+      </ul>
+      <div class="analogy"><b>たとえると：</b>人間（あなた）は工房に住み込みません。<b>「やりたいこと」を入口で渡す</b>のと、
+        機械が「これは自分たちでは安全と言い切れません」と<b>取り返しのつかない扉の前で呼んだ時だけ</b>顔を出します。あとは工房が自分で回ります。</div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2><span class="em">⚙️</span>全体の流れ（組み立てライン）</h2>
+    <p class="sectlead">1つの「やりたいこと」が、左から右へ6つの工程を通って判定されます。各工程の英語名は<span class="term">専門用語</span>で示します。</p>
+    <div class="pipe">
+      <div class="step"><span class="n">1</span><h4>生成 <span class="term">Generate</span></h4><div class="role">AI 職人がコードを書く</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">2</span><h4>L0 砦 <span class="term">L0</span></h4><div class="role">自動テストを実行。落ちたら即やり直し（AIの票は使わない）</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">3</span><h4>合議 <span class="term">Consensus</span></h4><div class="role">3観点の検査が多数決</div></div>
+      <div class="arrow">→</div>
+      <div class="step floor"><span class="n">4</span><h4>異種の床 <span class="term">Floor</span></h4><div class="role">別系統の AI が独立検査</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">5</span><h4>裁定 <span class="term">Adjudicate</span></h4><div class="role">床の指摘を実際に動かして真偽判定</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="n">6</span><h4>門 <span class="term">Gate</span></h4><div class="role">最終判定（決定論＝ブレない）</div></div>
+    </div>
+    <div class="out">
+      <div class="o ok">✅ <b>出荷（ACCEPT）</b><br><span class="note">全部通過。コミットしてよい状態。</span></div>
+      <div class="o redo">🔁 <b>やり直し（REVISE / HOLD）</b><br><span class="note">指摘を糧に①へ戻る＝"輪廻"。</span></div>
+      <div class="o human">🙋 <b>人間を呼ぶ（ESCALATE_HUMAN）</b><br><span class="note">自分たちでは安全と言い切れない時だけ。</span></div>
+    </div>
+    <p class="legend">凡例：<span class="swatch" style="background:var(--teal)"></span>緑枠の「異種の床」だけが<strong>非Claude（＝Claude と別の種類の AI）</strong>。ここがこの仕組みの心臓部です（次の節）。</p>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2><span class="em">🧬</span>この仕組みの"キモ"— なぜ"違う種類"の AI が要るのか</h2>
+    <p class="sectlead">ここが rinne の一番の発明です。</p>
+    <div class="grid g2">
+      <div class="card">
+        <svg viewBox="0 0 440 210" width="100%" role="img" aria-label="同じ種類のAIは同じ盲点を共有する図">
+          <rect x="0" y="0" width="440" height="210" fill="transparent"/>
+          <!-- 隠れたバグ -->
+          <text x="220" y="24" fill="#9aa3c7" font-size="13" text-anchor="middle">同じ「Claude」族だけだと…</text>
+          <g font-size="12" fill="#e9ecf6" text-anchor="middle">
+            <!-- 3 つの同種 AI -->
+            <circle cx="80" cy="95" r="30" fill="#1e2440" stroke="#6f8cff" stroke-width="2"/>
+            <text x="80" y="99">Claude</text>
+            <circle cx="160" cy="95" r="30" fill="#1e2440" stroke="#6f8cff" stroke-width="2"/>
+            <text x="160" y="99">Claude</text>
+            <circle cx="240" cy="95" r="30" fill="#1e2440" stroke="#6f8cff" stroke-width="2"/>
+            <text x="240" y="99">Claude</text>
+          </g>
+          <!-- 共有する盲点 -->
+          <ellipse cx="160" cy="160" rx="150" ry="26" fill="rgba(255,107,125,.12)" stroke="#ff6b7d" stroke-dasharray="5 4"/>
+          <text x="160" y="165" fill="#ff6b7d" font-size="12.5" text-anchor="middle">同じ訓練・同じクセ → 同じバグ🐞を3人とも見逃す</text>
+        </svg>
+        <p class="note">3人が同じ流派（同じ訓練データ・同じクセ）だと、その流派が"確信を持って間違える"欠陥は、全員そろって見逃します。多数決を増やしても<strong>同じ間違い</strong>が増えるだけ。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 440 210" width="100%" role="img" aria-label="別系統のAIが盲点を拾う図">
+          <text x="220" y="24" fill="#9aa3c7" font-size="13" text-anchor="middle">"別の種類"を1つ足すと…</text>
+          <g font-size="12" fill="#e9ecf6" text-anchor="middle">
+            <circle cx="80" cy="95" r="26" fill="#1e2440" stroke="#6f8cff" stroke-width="2"/><text x="80" y="99">Claude</text>
+            <circle cx="150" cy="95" r="26" fill="#1e2440" stroke="#6f8cff" stroke-width="2"/><text x="150" y="99">Claude</text>
+            <!-- 異種 -->
+            <polygon points="300,66 326,81 326,109 300,124 274,109 274,81" fill="rgba(39,211,182,.15)" stroke="#27d3b6" stroke-width="2.5"/>
+            <text x="300" y="92" fill="#27d3b6">別系統</text>
+            <text x="300" y="106" fill="#27d3b6" font-size="10">gemma/Codex</text>
+          </g>
+          <text x="300" y="150" fill="#27d3b6" font-size="20" text-anchor="middle">👁️🐞</text>
+          <text x="220" y="184" fill="#27d3b6" font-size="12.5" text-anchor="middle">違うクセだから、皆が見逃したバグに気づける</text>
+        </svg>
+        <p class="note">違う系統の AI（Google の <span class="term">gemma</span> や OpenAI の <span class="term">Codex</span>）は、Claude と"間違え方"が相関しません。だから Claude 同士が見逃す欠陥を拾える――これが「床（ゆか）＝最後の安全網」の役割です。</p>
+      </div>
+    </div>
+    <div class="analogy"><b>たとえると：</b>社員全員が同じ大学・同じ研修出身だと、全員が同じ思い込みを持ちがち。
+      <b>あえて"よその出身"の検査官</b>を1人入れると、社内の誰も気づかない欠陥を指摘できます。
+      ただしその外部検査官は腕が落ちることがあり、<b>正しいコードに難癖（誤検知）</b>をつけることも。
+      そこで⑤<b>裁定</b>＝「その難癖、実際に動かして再現してみせて」と<strong>機械的に確かめて</strong>、ウソの難癖は捨て、本物のバグだけ直します。</div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2><span class="em">🛡️</span>5つの安全装置（何を防いでいるか）</h2>
+    <p class="sectlead">「AI が自分で自分を採点する」だけでは危ない。だから多層で守ります。</p>
+    <div class="grid g2">
+      <div class="card guard"><div class="ic">🧱</div><div><h4>L0 砦 <span class="term">L0</span></h4>
+        <p>自動テストの合否（プログラムの終了コード）。AI の意見でなく<strong>機械が判定</strong>。<span class="vs">防ぐ：</span>「動いてないのに動くと言い張る」</p></div></div>
+      <div class="card guard"><div class="ic">⚖️</div><div><h4>合議 <span class="term">Consensus / kyogi</span></h4>
+        <p>3観点（正しさ・設計・反証）で多数決。割れたら安全側へ倒す。<span class="vs">防ぐ：</span>「1つの観点だけで見落とす」</p></div></div>
+      <div class="card guard"><div class="ic">🧬</div><div><h4>異種の床（合議制） <span class="term">Floor / ensemble</span></h4>
+        <p>別系統の AI（複数可）で独立検査。<span class="vs">防ぐ：</span>「Claude 同士の共通の盲点」</p></div></div>
+      <div class="card guard"><div class="ic">🔁</div><div><h4>機械の再ゲート <span class="term">re-gate</span></h4>
+        <p>出荷直前に、人間役のスクリプトが<strong>もう一度ほんものの自動テストと門</strong>を回して上書き。<span class="vs">防ぐ：</span>「AI が"合格"と偽って出荷する」</p></div></div>
+      <div class="card guard"><div class="ic">🙋</div><div><h4>人間へのエスカレーション <span class="term">ESCALATE_HUMAN</span></h4>
+        <p>床が使えない/解決できない時は出荷せず人間へ。<span class="vs">防ぐ：</span>「不確かなまま黙って出してしまう」</p></div></div>
+      <div class="card guard"><div class="ic">📒</div><div><h4>監査台帳 <span class="term">ledger</span></h4>
+        <p>全判断と根拠を追記保存。後から人間・第三者が検証可能。<span class="vs">防ぐ：</span>「何をなぜ通したか分からなくなる」</p></div></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2><span class="em">🙋</span>人間はどこにいる？（"人間最小"の正直な中身）</h2>
+    <p class="sectlead">「人間最小」は「人間ゼロ」ではありません。消せない人間の役割を、たった3か所に絞りました。</p>
+    <div class="card">
+      <div class="grid g3">
+        <div class="card" style="background:var(--panel2)"><h4>① 入口</h4><p class="note">「やりたいこと」と、合否を測る<strong>テスト基準</strong>を渡す。</p></div>
+        <div class="card" style="background:var(--panel2)"><h4>② 出口</h4><p class="note">機械が呼んだ <span class="term">ESCALATE_HUMAN</span> の案件だけ確認。</p></div>
+        <div class="card" style="background:var(--panel2)"><h4>③ 監査</h4><p class="note">台帳をときどき点検。</p></div>
+      </div>
+      <div class="analogy" style="margin-top:14px"><b>重要な歯止め：</b>システムが<strong>自分自身のルールやプロンプトを書き換える</strong>こと（＝自己改変）は<strong>自動では適用しません</strong>。
+        改善案は提案として出すだけで、取り込む（merge する）のは必ず人間。暴走しないための硬い境界です。</div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <h2><span class="em">🗓️</span>このセッションでやったこと（時系列）</h2>
+    <div class="tl">
+      <div class="ev"><b>① 設計と構築</b>：既存の道具（<span class="term">Workflow</span> / <span class="term">loop-protocol</span> / <span class="term">kyogi</span>）を1本のループに合成。足りなかった「異種の床」と「台帳」を追加。</div>
+      <div class="ev"><b>② 実物で発見</b>：弱い床（<span class="term">gemma 8B</span>）は<strong>正しいコードにも難癖（誤検知）</strong>をつけた → だから「実際に動かして確かめる裁定」を設計に追加。</div>
+      <div class="ev"><b>③ 敵対的レビューで欠陥発見&修正</b>：別の AI に「これは間違っている、論破せよ」と検査させたら、<strong>"砦"が見せかけだった</strong>欠陥（B1）を発見 → 人間役スクリプトが本物のテストで再判定する「再ゲート」で修正。</div>
+      <div class="ev"><b>④ 連続自律運転</b>：無人で2タスク（fizzbuzz→ローマ数字）を人手介入ゼロで完成。</div>
+      <div class="ev"><b>⑤ 床の進化</b>：弱い gemma → 当面 Claude（暫定）→ 本命の <span class="term">Codex</span>（別系統）に差し替えられる作りに。</div>
+      <div class="ev"><b>⑥ お金の工夫</b>：高くつく呼び出し方をやめ、<strong>通常のサブスク枠で無人運転できる</strong>作りに（次の節）。</div>
+      <div class="ev"><b>⑦ 品質保証</b>：自動テスト29件＋<span class="term">shellcheck</span>＋<span class="term">CI</span> を追加。GitHub 上で<strong>自動チェック成功</strong>を確認。</div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section>
+    <h2><span class="em">💰</span>お金の工夫（同じ AI でも"呼び方"で料金枠が違う）</h2>
+    <p class="sectlead">AI を自動プログラムから呼ぶと、呼び方によって消費する料金の"枠"が変わります。</p>
+    <div class="grid g2">
+      <div class="card">
+        <h4>❌ <span class="term">claude -p</span>（ヘッドレス）</h4>
+        <p class="note">月ごとに上限のある<strong>別建ての枠（Agent SDK クレジット）</strong>を消費。自動化で多用すると上限を食いつぶす。</p>
+      </div>
+      <div class="card" style="border-color:var(--teal)">
+        <h4>✅ <span class="term">claude-cli-run</span>（TUI ラッパー）</h4>
+        <p class="note">画面用の対話モードを裏で操縦し、<strong>通常のサブスク枠</strong>で動かす自作ツール。同じ仕事を別の枠で。</p>
+      </div>
+    </div>
+    <div class="analogy"><b>つまずきと解決：</b>「無人運転の本体」を単純に置き換えたら失敗（このツールは"1往復"用で、裏で長時間走る処理を待てない）。
+      そこで本体を<strong>「1往復の呼び出しを並べる」方式（bash オーケストレータ）</strong>に作り替え、<b>全部サブスク枠で無人運転</b>できるようにしました。</div>
+  </section>
+
+  <!-- 8 -->
+  <section>
+    <h2><span class="em">✅</span>品質保証（CI）— 壊れていないことを自動で確認</h2>
+    <div class="card">
+      <p>コードを変えるたびに、GitHub が自動で <b>29件のテスト</b> と <span class="term">shellcheck</span>（シェルスクリプトの静的検査）を回します。</p>
+      <ul class="clean">
+        <li>テストはすべて<strong>偽物の AI（モック）</strong>で動くので、本物の AI もネットもお金も使わず一瞬で終わる</li>
+        <li>安全装置（再ゲート・危険コマンド拒否・台帳）が<strong>壊れたら即検知</strong>される</li>
+        <li>今回のバグ（シェルの書き方の罠）も、本来 shellcheck なら拾えた → 今後は自動で防げる</li>
+      </ul>
+      <p class="note">この文書の右上のバッジ（GitHub 上）が緑なら、全チェック合格中という意味です。</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section>
+    <h2><span class="em">🧭</span>いまの正直な状態と、次の一手</h2>
+    <div class="status">
+      <div class="s now"><h4>⚠️ 正直な現状</h4>
+        <p class="note">判断する AI が<strong>今は全部 Claude</strong>（床も暫定で Claude）。つまり<strong>「違う種類で盲点を拾う」効果は今は休眠中</strong>。仕組み（差し替え口）は完成済み。</p></div>
+      <div class="s next"><h4>➡️ 次の一手</h4>
+        <p class="note"><span class="term">OPENAI_API_KEY</span> を設定して床を <span class="term">Codex</span>（非Claude）にする → <strong>本物の異種チェックが起動</strong>。他に「実際の開発タスクで検証」「わざと失敗させて自己修正を見る」。</p></div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section>
+    <h2><span class="em">📖</span>用語集（出てきた専門用語をぜんぶ）</h2>
+    <p class="sectlead">省略せず、平易な言葉で説明します。</p>
+    <div class="card">
+    <table>
+      <tr><th>用語</th><th>平たく言うと</th></tr>
+      <tr><td><span class="term">rinne</span></td><td>今回作ったシステムの名前（輪廻＝生成→検査→やり直しの環を回す）。</td></tr>
+      <tr><td><span class="term">Generate</span>（生成）</td><td>AI が注文どおりにコードを書く工程。</td></tr>
+      <tr><td><span class="term">L0</span>（砦）</td><td>自動テストの合否チェック。AI の意見でなく機械の判定なので"砦（とりで）"。</td></tr>
+      <tr><td><span class="term">Consensus</span> / <span class="term">kyogi（協議）</span></td><td>3つの観点（正しさ・設計・反証）の検査が多数決する仕組み。元は別プロジェクト「kyogi」の方式。</td></tr>
+      <tr><td><span class="term">Floor</span>（床）</td><td>"最後の安全網"。Claude と別系統の AI による独立検査。盲点を拾う係。</td></tr>
+      <tr><td><span class="term">ensemble</span>（アンサンブル）</td><td>床を1つでなく複数モデルで行い、保守的にまとめる（どれかが「危険」と言えば危険扱い）。</td></tr>
+      <tr><td><span class="term">Adjudicate</span>（裁定）</td><td>床の指摘を鵜呑みにせず、実際にその入力で<strong>動かして</strong>本当に壊れるか確かめる工程。</td></tr>
+      <tr><td><span class="term">Gate</span>（門）/ <span class="term">gate.mjs</span></td><td>最終判定の規則を書いた小さなプログラム。ブレない（決定論的）。出荷/やり直し/人間呼びを決める。</td></tr>
+      <tr><td><span class="term">re-gate</span>（再ゲート）</td><td>出荷直前に、別の場所で本物のテストと門をもう一度回して上書きする"二重チェック"。</td></tr>
+      <tr><td><span class="term">ESCALATE_HUMAN</span></td><td>「これは自分たちでは安全と言い切れない」→ 出荷せず人間に判断を回す状態。</td></tr>
+      <tr><td><span class="term">ledger</span>（台帳）</td><td>全判断と根拠を時系列で追記保存したファイル。後から監査するため。</td></tr>
+      <tr><td><span class="term">heterogeneous</span>（異種性）</td><td>"違う種類"であること。検査する AI を別系統にして、間違え方をズラす狙い。</td></tr>
+      <tr><td><span class="term">gemma</span> / <span class="term">Codex</span></td><td>Claude とは別会社・別系統の AI（Google / OpenAI）。床に使う候補。</td></tr>
+      <tr><td><span class="term">Workflow</span> / <span class="term">subagent</span></td><td>複数の AI 部下（subagent）を並行で動かして仕事を割り振る仕組み（Claude Code の機能）。</td></tr>
+      <tr><td><span class="term">claude -p</span></td><td>AI を画面なしで一発呼びするモード。月上限つきの別料金枠を消費する。</td></tr>
+      <tr><td><span class="term">claude-cli-run</span></td><td>対話モードを裏で操縦し、通常のサブスク枠で同じことをする自作ツール。</td></tr>
+      <tr><td><span class="term">bash オーケストレータ</span></td><td>AI 呼び出しを"1往復ずつ"並べて全工程を回す台本（run_task.sh）。全部サブスク枠で無人運転できる。</td></tr>
+      <tr><td><span class="term">bypassPermissions</span></td><td>AI に毎回の許可確認を省かせて自動で道具を使わせる設定（信頼した場所だけで使う）。</td></tr>
+      <tr><td><span class="term">CI</span> / <span class="term">GitHub Actions</span></td><td>コード変更のたびに自動でテストを回す仕組み。</td></tr>
+      <tr><td><span class="term">shellcheck</span></td><td>シェルスクリプトの書き間違いを自動で見つける検査ツール。</td></tr>
+      <tr><td><span class="term">construct validity</span>（構成概念妥当性）</td><td>「テストが本当に測りたいものを測れているか」。ここがズレると、いくら検査しても見抜けない＝最後は人間の監査が要る。</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>リポジトリ：<a class="repo" href="https://github.com/akihidem/rinne">github.com/akihidem/rinne</a>（private）</p>
+    <p>このページは <code>docs/overview.html</code> ／ 単体で開けます（外部依存なし）。</p>
+  </footer>
+
+</div>
+</body>
+</html>
